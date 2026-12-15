@@ -932,7 +932,7 @@ func TestAssertIntegration(t *testing.T) {
 			},
 			stdin:    calmState,
 			wantCode: cli.ExitFail,
-			wantKeys: []string{"assert", "urgent"},
+			wantKeys: []string{"verdict", "urgent"},
 		},
 		{
 			// One assertion that any probability satisfies and one that this state does not, so
@@ -945,7 +945,7 @@ func TestAssertIntegration(t *testing.T) {
 			},
 			stdin:    calmState,
 			wantCode: cli.ExitFail,
-			wantKeys: []string{"assert", "urgent"},
+			wantKeys: []string{"verdict", "urgent"},
 		},
 		{
 			name: "should assert membership of a pick answer",
@@ -979,8 +979,8 @@ func TestAssertIntegration(t *testing.T) {
 				return
 			}
 
-			if string(record["assert"]) != "false" {
-				t.Errorf("assert = %s, want false", record["assert"])
+			if string(record["verdict"]) != `"fail"` {
+				t.Errorf("verdict = %s, want \"fail\"", record["verdict"])
 			}
 		})
 	}

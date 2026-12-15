@@ -262,6 +262,11 @@ func TestLoadBody(t *testing.T) {
 			},
 		},
 		{
+			name:    "should refuse a body rubric with a null description",
+			doc:     `{"questions":{"a":{"type":"noul","instructions":"q","criteria":{"false":null}}}}`,
+			wantErr: "'criteria.false' in question 'a' in a request body must be a description, got null",
+		},
+		{
 			name:    "should refuse a body question with no instructions",
 			doc:     `{"questions":{"a":{"type":"noul"}}}`,
 			wantErr: "question 'a' in a request body has no 'instructions'",

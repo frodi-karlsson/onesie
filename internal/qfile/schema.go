@@ -104,8 +104,8 @@ func wireQuestionSchema() jsonschema.Node {
 			criteriaFor("noul", false, jsonschema.Node{
 				Type: []string{"object", "null"},
 				Properties: jsonschema.Properties{
-					{Name: "true", Schema: jsonschema.Node{Description: "What a yes means."}},
-					{Name: "false", Schema: jsonschema.Node{Description: "What a no means."}},
+					{Name: "true", Schema: description("What a yes means.")},
+					{Name: "false", Schema: description("What a no means.")},
 				},
 				AdditionalProperties: false,
 			}),
@@ -247,10 +247,18 @@ func contentProperties() jsonschema.Properties {
 			},
 			ErrorMessage: "A question needs text the model can answer, not a blank, a number or null.",
 		}},
-		{Name: "yes_means", Schema: jsonschema.Node{Description: "What a yes means."}},
-		{Name: "no_means", Schema: jsonschema.Node{Description: "What a no means."}},
-		{Name: "true", Schema: jsonschema.Node{Description: "Another spelling of yes_means."}},
-		{Name: "false", Schema: jsonschema.Node{Description: "Another spelling of no_means."}},
+		{Name: "yes_means", Schema: description("What a yes means.")},
+		{Name: "no_means", Schema: description("What a no means.")},
+		{Name: "true", Schema: description("Another spelling of yes_means.")},
+		{Name: "false", Schema: description("Another spelling of no_means.")},
+	}
+}
+
+func description(text string) jsonschema.Node {
+	return jsonschema.Node{
+		Description:  text,
+		Not:          &jsonschema.Node{Type: "null"},
+		ErrorMessage: "A description needs a value, not null.",
 	}
 }
 
