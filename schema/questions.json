@@ -138,10 +138,18 @@
                 ],
                 "properties": {
                   "true": {
-                    "description": "What a yes means."
+                    "description": "What a yes means.",
+                    "not": {
+                      "type": "null"
+                    },
+                    "errorMessage": "A description needs a value, not null."
                   },
                   "false": {
-                    "description": "What a no means."
+                    "description": "What a no means.",
+                    "not": {
+                      "type": "null"
+                    },
+                    "errorMessage": "A description needs a value, not null."
                   }
                 },
                 "additionalProperties": false
@@ -247,16 +255,32 @@
           "errorMessage": "A question needs text the model can answer, not a blank, a number or null."
         },
         "yes_means": {
-          "description": "What a yes means."
+          "description": "What a yes means.",
+          "not": {
+            "type": "null"
+          },
+          "errorMessage": "A description needs a value, not null."
         },
         "no_means": {
-          "description": "What a no means."
+          "description": "What a no means.",
+          "not": {
+            "type": "null"
+          },
+          "errorMessage": "A description needs a value, not null."
         },
         "true": {
-          "description": "Another spelling of yes_means."
+          "description": "Another spelling of yes_means.",
+          "not": {
+            "type": "null"
+          },
+          "errorMessage": "A description needs a value, not null."
         },
         "false": {
-          "description": "Another spelling of no_means."
+          "description": "Another spelling of no_means.",
+          "not": {
+            "type": "null"
+          },
+          "errorMessage": "A description needs a value, not null."
         },
         "pick": {
           "description": "The options, as a sequence of names or a mapping of name to description.",

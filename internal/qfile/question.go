@@ -178,6 +178,15 @@ func readShape(question *plan.Question, fields yaml.MapSlice, yesKey, noKey stri
 }
 
 func readYesNo(id, yesKey, noKey string, yes, no any) (*plan.YesNoCriteria, error) {
+	for _, given := range []struct {
+		key   string
+		value any
+	}{{yesKey, yes}, {noKey, no}} {
+		if given.key != "" && given.value == nil {
+			return nil, fmt.Errorf("'%s' in question '%s' must be a description, got null", given.key, id)
+		}
+	}
+
 	wireYes, err := wireValue(yes)
 	if err != nil {
 		return nil, fmt.Errorf(

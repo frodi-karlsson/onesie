@@ -193,7 +193,12 @@
             "boolean"
           ]
         },
-        "false": {},
+        "false": {
+          "errorMessage": "A description needs a value, not null.",
+          "not": {
+            "type": "null"
+          }
+        },
         "min_confidence": {
           "allOf": [
             {
@@ -201,7 +206,12 @@
             }
           ]
         },
-        "no_means": {},
+        "no_means": {
+          "errorMessage": "A description needs a value, not null.",
+          "not": {
+            "type": "null"
+          }
+        },
         "pick": {
           "allOf": [
             {
@@ -223,8 +233,18 @@
             }
           ]
         },
-        "true": {},
-        "yes_means": {}
+        "true": {
+          "errorMessage": "A description needs a value, not null.",
+          "not": {
+            "type": "null"
+          }
+        },
+        "yes_means": {
+          "errorMessage": "A description needs a value, not null.",
+          "not": {
+            "type": "null"
+          }
+        }
       },
       "required": [
         "ask"
@@ -309,8 +329,18 @@
               "criteria": {
                 "additionalProperties": false,
                 "properties": {
-                  "false": {},
-                  "true": {}
+                  "false": {
+                    "errorMessage": "A description needs a value, not null.",
+                    "not": {
+                      "type": "null"
+                    }
+                  },
+                  "true": {
+                    "errorMessage": "A description needs a value, not null.",
+                    "not": {
+                      "type": "null"
+                    }
+                  }
                 },
                 "type": [
                   "object",

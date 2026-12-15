@@ -536,6 +536,16 @@ func TestReadPolicy(t *testing.T) {
 			wantErr: "'fallback' in question 'team' must be a string, got null",
 		},
 		{
+			name:    "should refuse an empty no description",
+			doc:     "urgent:\n  ask: q\n  no_means:\n",
+			wantErr: "'no_means' in question 'urgent' must be a description, got null",
+		},
+		{
+			name:    "should refuse an empty yes description under its short key",
+			doc:     "urgent:\n  ask: q\n  true:\n",
+			wantErr: "'true' in question 'urgent' must be a description, got null",
+		},
+		{
 			name:    "should refuse a non numeric threshold",
 			doc:     "urgent:\n  ask: q\n  threshold: soon\n",
 			wantErr: "'threshold' in question 'urgent' must be a number, got 'soon'",

@@ -214,7 +214,12 @@ func buildBodyQuestion(named onesie.NamedQuestion, fields yaml.MapSlice) (plan.Q
 
 	switch typed := named.Question.(type) {
 	case onesie.Noul:
-		question.Instructions, question.Criteria = typed.Instructions, bodyRubric(typed.Criteria, fields)
+		criteria, err := bodyRubric(named.ID, typed.Criteria, fields)
+		if err != nil {
+			return question, err
+		}
+
+		question.Instructions, question.Criteria = typed.Instructions, criteria
 	case onesie.Choice:
 		question.Instructions, question.Shape = typed.Instructions, plan.Pick
 
@@ -244,17 +249,28 @@ func checkBodyInstructions(id string, fields yaml.MapSlice) error {
 	return fmt.Errorf("question '%s' in a request body has no 'instructions'", id)
 }
 
-func bodyRubric(rubric *onesie.NoulCriteria, fields yaml.MapSlice) *plan.YesNoCriteria {
+func bodyRubric(id string, rubric *onesie.NoulCriteria, fields yaml.MapSlice) (*plan.YesNoCriteria, error) {
 	criteria, _ := lookup(fields, "criteria")
 	items, _ := mapping(criteria)
 
 	// A rubric that names neither key replays as a bare question, as an absent or null one does.
-	_, hasYes := lookup(items, "true")
-	_, hasNo := lookup(items, "false")
+	yes, hasYes := lookup(items, "true")
+	no, hasNo := lookup(items, "false")
 
-	if rubric == nil || (!hasYes && !hasNo) {
-		return nil
+	for _, given := range []struct {
+		key   string
+		value any
+		found bool
+	}{{"true", yes, hasYes}, {"false", no, hasNo}} {
+		if given.found && given.value == nil {
+			return nil, fmt.Errorf(
+				"'criteria.%s' in question '%s' in a request body must be a description, got null", given.key, id)
+		}
 	}
 
-	return &plan.YesNoCriteria{Yes: rubric.True, No: rubric.False}
+	if rubric == nil || (!hasYes && !hasNo) {
+		return nil, nil
+	}
+
+	return &plan.YesNoCriteria{Yes: rubric.True, No: rubric.False}, nil
 }
